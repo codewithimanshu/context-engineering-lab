@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Context Engineering Lab · Himanshu Kumar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      width: min(1120px, 92%);
+      color: #172d43;
+      background: #f4f2eb;
+      font:
+        16px/1.48 system-ui,
+        sans-serif;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer,
+    small,
+    output {
+      font: 600 12px/1.5 monospace;
+      letter-spacing: 0.04em;
+    }
+    header,
+    footer {
+      padding: 22px 0;
+    }
+    header {
+      border-bottom: 1px solid #bdc8c6;
+    }
+    a {
+      color: inherit;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(34px, 5.4vw, 72px);
+      letter-spacing: -0.065em;
+      line-height: 1.06;
+      margin: 34px 0 16px;
+      max-width: 890px;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.035em;
+    }
+    h3 {
+      font-size: 31px;
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      margin: 10px 0;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 30px;
+      padding: 10px 17px;
+      background: transparent;
+      border: 1px solid #a4b0b5;
+      color: inherit;
+    }
+    button:hover {
+      background: white;
+    }
+    button[aria-pressed="true"] {
+      background: #19334d;
+      color: white;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    section,
+    aside {
+      border-radius: 19px;
+      overflow: hidden;
+      background: white;
+    }
+    section {
+      padding: clamp(16px, 2.3vw, 30px);
+    }
+    label {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border-top: 1px solid #dce1df;
+      padding: 13px 0;
+    }
+    input {
+      accent-color: #116559;
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+    label span {
+      flex: 1;
+      font-size: 14px;
+      min-width: 0;
+    }
+    b {
+      display: block;
+      font-size: 16px;
+    }
+    label small {
+      color: #49625e;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 12px 0;
+    }
+    .ticket {
+      background: #ffab64;
+      padding: 24px;
+      color: #162e44;
+      border-bottom: 2px dashed #172d4385;
+    }
+    .flight {
+      font: 800 clamp(27px, 4vw, 46px) monospace;
+      margin: 15px 0;
+    }
+    aside section {
+      background: #163248;
+      color: white;
+      border-radius: 0;
+    }
+    aside small {
+      color: #91e5ce;
+    }
+    .ticket small {
+      color: inherit;
+    }
+    aside p {
+      color: #e0eaef;
+    }
+    #meter {
+      display: flex;
+      gap: 2px;
+      height: 20px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #345066;
+      margin: 14px 0 8px;
+    }
+    #meter div {
+      background: #93e9ce;
+      color: #162e44;
+      font: bold 12px/20px monospace;
+      text-align: center;
+    }
+    #trace {
+      font: 13px/1.7 monospace;
+      white-space: pre-wrap;
+      color: #d5e3e9;
+    }
+    details {
+      margin: 20px 0 0;
+      padding: 15px 0;
+      border-block: 1px solid #c8cfce;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    details p {
+      margin-top: 10px;
+    }
+    @media (max-width: 730px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      header,
+      footer {
+        font-size: 11px;
+      }
+      label {
+        gap: 6px;
+      }
+      label small {
+        font-size: 11px;
+      }
+      nav button {
+        padding: 10px 12px;
+      }
+      aside {
+        grid-row: 1;
+      }
+      .ticket {
+        padding: 14px 18px;
+      }
+      .flight {
+        margin: 5px 0;
+      }
+    }
+  </style>
+  <header>
+    HK &nbsp; / &nbsp; CONTEXT ENGINEERING LAB
+    <a href="https://codewithimanshu.github.io/codewithimanshu/"
+      >The Build Room ↗</a
+    >
+  </header>
+  <h1>Can I check two bags on tomorrow’s flight?</h1>
+  <p>
+    Change what the assistant sees. Watch the answer change without touching the
+    question.
+  </p>
+  <nav aria-label="Load an experiment"></nav>
+  <main>
+    <section>
+      <div class="row">
+        <h2>Context budget</h2>
+        <output id="budget" for="limit"></output>
+      </div>
+      <input
+        type="range"
+        min="20"
+        max="140"
+        step="10"
+        value="80"
+        id="limit"
+        aria-label="Evidence token budget"
+      />
+      <p style="font-size: 14px; margin-bottom: 15px">
+        Select evidence. The packer reads top to bottom and skips any card that
+        won’t fit.
+      </p>
+      <div id="list"></div>
+    </section>
+    <aside>
+      <div class="ticket">
+        <div class="row">
+          <small>FICTIONAL FLIGHT · HK 207</small><small>SEAT 14A</small>
+        </div>
+        <div class="row flight">DEL <span aria-hidden="true">✈</span> GOI</div>
+        <div class="row">
+          <small>TOMORROW · 08:35</small><small>BOOKING H27</small>
+        </div>
+      </div>
+      <section aria-live="polite">
+        <small id="flag"></small>
+        <h3 id="answer"></h3>
+        <p id="why"></p>
+        <div id="meter" aria-hidden="true"></div>
+        <div id="trace"></div>
+      </section>
+    </aside>
+  </main>
+  <details>
+    <summary>How does the assistant decide?</summary>
+    <p>
+      This offline simulation uses a fixed rule and illustrative token costs.
+      Only evidence for H27, HK 207 and checked baggage can answer the question.
+      General policies, memory and gate notices still consume space. A current
+      revision replaces older evidence. Equal revisions that disagree trigger a
+      request for confirmation.
+    </p>
+    <p>
+      Try Crowded window. Turn off the gate notice. Next, select Conflicting
+      records. Even a bigger budget cannot reconcile two different allowances
+      for the same revision.
+    </p>
+  </details>
+  <footer>
+    Himanshu Kumar
+    <a href="https://github.com/codewithimanshu/context-engineering-lab"
+      >View source ↗</a
+    >
+  </footer>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const cards = [
+      ["Gate notice", "Boarding begins at 08:05 near gate 12.", 40],
+      ["Saved memory", "My previous flight included two bags.", 20],
+      ["Current ticket", "H27 · HK 207 · Rev 2 · Two checked bags.", 30, 2, 2],
+      ["Carrier record", "H27 · HK 207 · Rev 2 · One checked bag.", 30, 2, 1],
+      ["Original ticket", "H27 · HK 207 · Rev 1 · One checked bag.", 30, 1, 1],
+      ["Cabin rules", "One small bag in the overhead locker.", 20],
+    ];
+    const experiments = [
+      ["Current ticket", 80, [2, 4]],
+      ["Crowded window", 60, [0, 1, 2]],
+      ["Conflicting records", 90, [2, 3, 4]],
+      ["Memory only", 40, [1]],
+      ["Old ticket", 60, [4]],
+    ];
+    $("list").innerHTML = cards
+      .map(
+        ([name, desc, cost], i) =>
+          "<label><input type=checkbox><span><b>" +
+          String.fromCharCode(65 + i) +
+          " · " +
+          name +
+          "</b>" +
+          desc +
+          "</span><small>" +
+          cost +
+          " tokens<br><em></em></small></label>",
+      )
+      .join("");
+    const inputs = [...document.querySelectorAll("label input")];
+    const buttons = experiments.map(([label, limit, selection]) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => {
+        $("limit").value = limit;
+        inputs.forEach((x, i) => (x.checked = selection.includes(i)));
+        draw();
+      };
+      document.querySelector("nav").append(b);
+      return b;
+    });
+    function draw() {
+      const max = Number($("limit").value),
+        kept = [],
+        skipped = [];
+      let used = 0;
+      $("meter").replaceChildren();
+      inputs.forEach((el, i) => {
+        const [name, desc, cost, rev, bags] = cards[i],
+          key = String.fromCharCode(65 + i);
+        let marker = el.parentElement.querySelector("em");
+        marker.textContent = "Off";
+        if (!el.checked) return;
+        if (used + cost > max) {
+          marker.textContent = "Skipped";
+          skipped.push(key);
+          return;
+        }
+        used += cost;
+        kept.push({ key, rev, bags });
+        marker.textContent = "Packed";
+        const bar = document.createElement("div");
+        bar.style.width = (100 * cost) / max + "%";
+        bar.textContent = key;
+        $("meter").append(bar);
+      });
+      $("budget").textContent = used + " / " + max + " tokens";
+      $("trace").textContent =
+        "Packed  " +
+        (kept.map((x) => x.key).join(" · ") || "—") +
+        "\nSkipped " +
+        (skipped.join(" · ") || "—") +
+        "\nFree    " +
+        (max - used) +
+        " tokens";
+      const valid = kept.filter((x) => x.rev),
+        latest = Math.max(...valid.map((x) => x.rev)),
+        evidence = valid.filter((x) => x.rev === latest);
+      let result = [
+        "MISSING EVIDENCE",
+        "Check the booking.",
+        "No checked baggage allowance reached the assistant. Include the current ticket and leave 30 tokens free for it.",
+      ];
+      if (evidence.length) {
+        const key = evidence[0].key;
+        if (new Set(evidence.map((x) => x.bags)).size > 1)
+          result = [
+            "CONFLICT · C + D",
+            "Ask the carrier.",
+            "Both records are revision 2. The ticket says two bags and the carrier says one. Confirm before answering.",
+          ];
+        else if (latest === 1)
+          result = [
+            "STALE · " + key,
+            "Get the latest ticket.",
+            "The original allowance was one bag. Revision 1 alone cannot confirm tomorrow’s allowance.",
+          ];
+        else
+          result = [
+            "SUPPORTED · " + key,
+            evidence[0].bags === 2 ? "Yes, two bags." : "Only one bag.",
+            "Record " +
+              key +
+              " gives the revision 2 allowance for booking H27." +
+              (valid.length > 1 ? " The earlier ticket is superseded." : "") +
+              (skipped.length
+                ? " Check skipped records for contradictions."
+                : ""),
+          ];
+      }
+      ["flag", "answer", "why"].forEach(
+        (id, i) => ($(id).textContent = result[i]),
+      );
+      buttons.forEach((b, i) =>
+        b.setAttribute(
+          "aria-pressed",
+          max === experiments[i][1] &&
+            inputs.every((x, j) => x.checked === experiments[i][2].includes(j)),
+        ),
+      );
+    }
+    document.addEventListener("input", draw);
+    buttons[0].click();
+  </script>
+</html>
